@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="my-3">{{ post.title }}</h1>
+        <p class="text-muted">
+            Автор: {{ post.author }}, опубликовано {{ post.date.strftime('%d.%m.%Y') }}
+        </p>
+        <img src="{{ url_for('static', filename='images/' + post.image_id) }}" class="img-fluid mb-3" alt="Post image">
+        <p>{{ post.text }}</p>
+
+        <hr class="my-4">
+
+        <!-- Форма комментария -->
+        <h3>Оставьте комментарий</h3>
+        <form method="post" action="#">
+            <div class="mb-3">
+                <label for="commentText" class="form-label">Текст комментария</label>
+                <textarea class="form-control" id="commentText" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+        </form>
+
+        <hr class="my-4">
+
+        <!-- Комментарии -->
+        <h3>Комментарии</h3>
+        {% for comment in post.comments %}
+            <div class="media my-3">
+                <div class="media-body">
+                    <h5 class="mt-0">{{ comment.author }}</h5>
+                    <p>{{ comment.text }}</p>
+                </div>
+                {% if comment.replies %}
+                    <div class="media mt-3 ms-5">
+                        {% for reply in comment.replies %}
+                            <div class="media-body">
+                                <h6 class="mt-0">{{ reply.author }}</h6>
+                                <p>{{ reply.text }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
